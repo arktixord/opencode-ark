@@ -9,6 +9,51 @@ roles, a markdown knowledge base with lexical search, a toolbox of tools and
 runbooks, and a verification standard. Standard-library Python only — no packages
 to install.
 
+## Agent hierarchy
+
+```mermaid
+flowchart TB
+    U(["User"]) --> ORC
+
+    subgraph J["Judgment tier · zai-coding-plan/glm-5.4"]
+        ORC["orchestrator<br/>triage · decomposition · merges"]
+        TL["techlead<br/>one task end-to-end<br/>implement → review loop"]
+        ALX["alex<br/>specifications"]
+        MIKE["mike<br/>root-cause debugging"]
+    end
+
+    subgraph R["Routine tier · deepseek/deepseek-flash"]
+        ANDY["andy-swe<br/>implementation"]
+        BORIS["boris-qa<br/>independent review"]
+        LILY["lily-research<br/>read-only research"]
+        MAINY["mainy<br/>knowledge-base maintenance"]
+    end
+
+    ORC -->|"spec request"| ALX
+    ALX -.->|"spec"| ORC
+    ORC -->|"charter + worktree"| TL
+    TL --> ANDY
+    TL --> MIKE
+    TL --> LILY
+    TL --> BORIS
+    ANDY -->|"direct review path"| BORIS
+    BORIS -.->|"PASS / FAIL"| TL
+    TL -.->|"DONE + verdict"| ORC
+    ORC --> MAINY
+
+    classDef judgment fill:#eaf4ff,stroke:#1f6feb,color:#111
+    classDef routine fill:#f1fff3,stroke:#2e7d32,color:#111
+    classDef user fill:#f6f8fa,stroke:#57606a,color:#111
+    class ORC,TL,ALX,MIKE judgment
+    class ANDY,BORIS,LILY,MAINY routine
+    class U user
+```
+
+The orchestrator talks to the user and merges task branches; each techlead owns one
+task in its own git worktree and runs the implement → review loop, where the author
+never reviews their own work. All agents share the knowledge base (`ark_kb`) and the
+toolbox (`ark_tb`).
+
 ## Layout
 
 | Path | What it is |
@@ -81,11 +126,3 @@ rsync -a export/ project_seed/
 git add -f project_seed/.opencode project_seed/AGENTS.md
 git add -A
 ```
-
-## License
-
-[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) — MIT-style terms for everyone
-except Anthropic, PBC and its affiliates, crawlers and training or evaluation
-pipelines, to which no license is granted and all text-and-data-mining rights are
-reserved. It is source-available: the Open Source Definition forbids restrictions
-aimed at specific organizations, so GitHub lists it as a custom license.

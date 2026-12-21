@@ -9,6 +9,51 @@
 стандарт верификации. Только стандартная библиотека Python — ничего устанавливать не
 нужно.
 
+## Иерархия агентов
+
+```mermaid
+flowchart TB
+    U(["Пользователь"]) --> ORC
+
+    subgraph J["Ярус суждения · zai-coding-plan/glm-5.4"]
+        ORC["orchestrator<br/>триаж · декомпозиция · слияния"]
+        TL["techlead<br/>одна задача от начала до конца<br/>реализация → ревью"]
+        ALX["alex<br/>спецификации"]
+        MIKE["mike<br/>отладка по первопричине"]
+    end
+
+    subgraph R["Рядовой ярус · deepseek/deepseek-flash"]
+        ANDY["andy-swe<br/>реализация"]
+        BORIS["boris-qa<br/>независимое ревью"]
+        LILY["lily-research<br/>исследование, только чтение"]
+        MAINY["mainy<br/>поддержка базы знаний"]
+    end
+
+    ORC -->|"запрос спецификации"| ALX
+    ALX -.->|"спецификация"| ORC
+    ORC -->|"чартер + worktree"| TL
+    TL --> ANDY
+    TL --> MIKE
+    TL --> LILY
+    TL --> BORIS
+    ANDY -->|"прямое ревью"| BORIS
+    BORIS -.->|"PASS / FAIL"| TL
+    TL -.->|"DONE + вердикт"| ORC
+    ORC --> MAINY
+
+    classDef judgment fill:#eaf4ff,stroke:#1f6feb,color:#111
+    classDef routine fill:#f1fff3,stroke:#2e7d32,color:#111
+    classDef user fill:#f6f8fa,stroke:#57606a,color:#111
+    class ORC,TL,ALX,MIKE judgment
+    class ANDY,BORIS,LILY,MAINY routine
+    class U user
+```
+
+Orchestrator общается с пользователем и сливает ветки задач; каждый techlead ведёт одну
+задачу в собственном worktree git и запускает цикл «реализация → ревью», в котором автор
+никогда не ревьюит свою работу. Все агенты пользуются общей базой знаний (`ark_kb`) и
+набором инструментов (`ark_tb`).
+
 ## Структура
 
 | Путь | Что это |
@@ -81,12 +126,3 @@ rsync -a export/ project_seed/
 git add -f project_seed/.opencode project_seed/AGENTS.md
 git add -A
 ```
-
-## Лицензия
-
-[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) — условия в духе MIT для всех, кроме
-Anthropic, PBC, её аффилированных лиц, краулеров и обучающих либо оценочных пайплайнов:
-им лицензия не предоставляется, а все права на майнинг текста и данных зарезервированы.
-Лицензия относится к source-available, а не к open source: определение Open Source
-запрещает ограничения, направленные на конкретные организации, поэтому GitHub показывает
-её как пользовательскую.
