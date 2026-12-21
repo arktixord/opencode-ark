@@ -2,6 +2,8 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 
+[На русском](./README.ru.md)
+
 A scaffolding kit for [OpenCode](https://opencode.ai): an agent fleet with fixed
 roles, a markdown knowledge base with lexical search, a toolbox of tools and
 runbooks, and a verification standard. Standard-library Python only — no packages
