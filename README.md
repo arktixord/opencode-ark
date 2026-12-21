@@ -18,6 +18,7 @@ to install.
 | `project_seed/.opencode/engine.py`, `kb_cli.py`, `mcp_*.py` | The knowledge-base engine (BM25 search, entry lifecycle, proposals inbox), its CLI and two MCP servers, `ark_kb` and `ark_tb`. |
 | `project_seed/.opencode/toolbox/` | Tool and runbook cards (`kb-cli`, `kb-consolidation`). |
 | `project_seed/.opencode/QA.md` | The verification standard reviewers work against. |
+| `project_seed/.opencode/LICENSE` | The kit's license — it travels with the kit so every copy carries the notice. |
 | `project_seed/README.md` | First-launch instructions the agent follows in a new project. |
 
 The knowledge base (`project_seed/.opencode/knowledge/`) and the proposals inbox ship
