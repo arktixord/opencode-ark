@@ -1,0 +1,29 @@
+# knowledge base & toolbox: indexes are rebuildable caches; canonical data is MD
+.opencode/.memory/
+
+# project python environment (AGENTS.md §2): recreate with `python3 -m venv .venv`
+.venv/
+
+# session research notes, not part of the template
+research/
+
+# python bytecode
+__pycache__/
+
+# git worktrees (git-worktrees skill): manual-fallback isolation dirs
+.worktrees/
+
+# in-repo scratch (agents temp rule)
+.tmp/
+
+# local secrets: never read, log or commit (AGENTS.md §2); only .env.example is free to read
+.env
+.env.*
+!.env.example
+
+# --- opencode-ark: the whole agent environment is per-workstation local state ---
+# .opencode/ (agents, skills, engine/MCP, knowledge base, toolbox) never enters
+# project history; teammates seed their own checkout from their local
+# opencode-ark export. Project files only in git.
+.opencode/
+AGENTS.md

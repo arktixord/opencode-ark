@@ -1,0 +1,48 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "experimental": {
+    "subagent_depth": 3,
+    // gives every agent the `todowrite` tool (off by default in V2); without it the
+    // todowrite mentions in agent bodies are inert
+    "todo": true
+  },
+  "mcp": {
+    "servers": {
+      "ark_kb": {
+        "type": "local",
+        "command": [
+          ".venv/bin/python",
+          ".opencode/mcp_ark_kb.py"
+        ]
+      },
+      "ark_tb": {
+        "type": "local",
+        "command": [
+          ".venv/bin/python",
+          ".opencode/mcp_ark_tb.py"
+        ]
+      }
+    }
+  },
+  // last matching rule wins; agent rules are appended after this array
+  "permissions": [
+    { "action": "shell", "resource": "sudo*", "effect": "deny" },
+    { "action": "shell", "resource": "apt*", "effect": "deny" },
+    { "action": "shell", "resource": "apt-get*", "effect": "deny" },
+    { "action": "shell", "resource": "dnf*", "effect": "deny" },
+    { "action": "shell", "resource": "pacman*", "effect": "deny" },
+    { "action": "shell", "resource": "yay*", "effect": "deny" },
+    { "action": "shell", "resource": "emerge*", "effect": "deny" },
+    { "action": "shell", "resource": "brew*", "effect": "deny" },
+    // any command touching opencode.json / opencode.jsonc
+    { "action": "shell", "resource": "*opencode.json*", "effect": "ask" },
+    // V2 allows access outside the project by default; keep prompting (the V1 behaviour)
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    // entries are created only through intake: deny ark_kb_add for every agent;
+    // orchestrator and mainy allow it in their own rules
+    { "action": "ark_kb_add", "resource": "*", "effect": "deny" }
+  ],
+  "worktree": {
+    "directory": ".worktrees"
+  }
+}
